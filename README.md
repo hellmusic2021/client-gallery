@@ -125,6 +125,11 @@ Get-ChildItem photos -File | Sort-Object Name | ForEach-Object {
 | `docs/demo.png` | Embedded browser 實測截圖（mobile viewport、2 張 picked） |
 | `docs/demo-file-fallback.png` | file:// fallback 實測截圖（2 張 picked＋pick bar 雙途徑） |
 | `docs/demo-lightbox.png` | Lightbox 實測截圖（編號放大檢視） |
+| `docs/cover.html` | Gumroad cover 圖源（1280×720；re-render＝`node docs\shot.js docs\cover.html docs\cover-1280x720.png 1280 720`） |
+| `docs/thumb.html` | Gumroad thumbnail 圖源（600×600；同一 shot.js pipeline） |
+| `docs/shot.js` | Listing 圖 render script（headless Edge＋CDP deterministic viewport；兄弟線同款） |
+| `docs/cover-1280x720.png` | Gumroad cover image（1280×720；hero＝`docs\demo.png` 入 phone frame） |
+| `docs/thumb-600x600.png` | Gumroad thumbnail（600×600；top band＝demo.png 頭部裁切） |
 | `LICENSE.md` | 共用買家條款（one studio per purchase；原檔＝`..\gumroad-listing\LICENSE.md`） |
 | `log.md` | 結構化變更記錄（AGENTS.md §5） |
 
