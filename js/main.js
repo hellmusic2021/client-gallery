@@ -62,6 +62,7 @@ const Pickbar = {
 };
 
 Gallery.init();
+Lightbox.init();
 Upload.init();
 Deliver.init();
 Pickbar.init();

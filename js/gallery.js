@@ -1,4 +1,5 @@
-/* gallery.js — render the numbered grid from Store; tap toggles a pick. */
+/* gallery.js — render the numbered grid from Store; tap toggles a pick,
+   the number badge opens the lightbox. */
 'use strict';
 
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
@@ -9,6 +10,14 @@ const Gallery = {
   init() {
     this.grid = document.getElementById('grid');
     this.grid.addEventListener('click', ev => {
+      /* Number badge opens the lightbox; the rest of the card toggles a pick. */
+      const num = ev.target.closest('.num');
+      if (num) {
+        const card = num.closest('.card');
+        const photo = card && Store.photos.find(p => p.id === card.dataset.id);
+        if (photo) Lightbox.open(photo, num);
+        return;
+      }
       const card = ev.target.closest('.card');
       if (card) Store.toggle(card.dataset.id);
     });

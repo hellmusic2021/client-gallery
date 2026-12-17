@@ -2,6 +2,7 @@
    Client Gallery — styles.css
    Sections: 1 tokens & reset · 2 header & landing · 3 gallery & grid
              4 card & pick state · 5 pick bar · 6 footer & motion
+             7 lightbox
    ========================================================================== */
 
 /* 1 · tokens & reset */
@@ -75,6 +76,7 @@ button { font: inherit; color: inherit; }
   position: absolute; left: 8px; top: 8px; padding: 2px 7px;
   font-family: var(--mono); font-size: 11px; border-radius: 4px;
   background: rgba(244, 241, 234, .85);
+  cursor: zoom-in;
 }
 .card .heart {
   position: absolute; right: 8px; top: 6px; font-size: 20px; color: #fff;
@@ -92,11 +94,20 @@ button { font: inherit; color: inherit; }
 .pickbar {
   position: fixed; left: 12px; right: 12px; z-index: 6;
   bottom: calc(12px + env(safe-area-inset-bottom));
-  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
   padding: 10px 14px; background: var(--ink); color: var(--paper);
   border-radius: 12px; box-shadow: 0 8px 24px rgba(38, 35, 31, .25);
 }
 .pick-count { font-family: var(--mono); font-size: 13px; }
+.pick-actions { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+.copy-btn {
+  padding: 10px 16px; font-size: 14px; cursor: pointer;
+  border: 1px solid rgba(244, 241, 234, .55); border-radius: 999px;
+  background: transparent; color: var(--paper);
+  touch-action: manipulation;
+}
+.copy-btn:hover { border-color: var(--paper); }
+.copy-btn:disabled { opacity: .55; cursor: default; }
 .deliver-btn {
   padding: 10px 16px; font-size: 14px; cursor: pointer;
   border: 0; border-radius: 999px; background: var(--accent); color: #fff;
@@ -108,3 +119,25 @@ button { font: inherit; color: inherit; }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
 }
+
+/* 7 · lightbox */
+.lightbox {
+  position: fixed; inset: 0; z-index: 10;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 12px; padding: 52px 16px 24px;
+  background: rgba(38, 35, 31, .78);
+}
+.lightbox img {
+  max-width: min(92vw, 900px); max-height: calc(100vh - 150px);
+  border-radius: var(--radius); background: var(--card);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, .45);
+}
+.lightbox-caption { margin: 0; font-family: var(--mono); font-size: 13px; color: #fff; }
+.lightbox-close {
+  position: absolute; top: 10px; right: 14px;
+  width: 40px; height: 40px; font-size: 20px; line-height: 1;
+  border: 1px solid rgba(255, 255, 255, .45); border-radius: 999px;
+  background: rgba(0, 0, 0, .35); color: #fff; cursor: pointer;
+  touch-action: manipulation;
+}
+body.lightbox-open { overflow: hidden; }

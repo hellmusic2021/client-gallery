@@ -31,7 +31,7 @@
 <main id="gallery" class="gallery">
   <div class="gallery-head">
     <h2>Demo gallery · 示範畫廊 · デモ</h2>
-    <p class="hint">Tap a photo to pick it, tap again to un-pick.／タップで選択・解除</p>
+    <p class="hint">Tap a photo to pick it, tap again to un-pick. Tap its number to view larger.／タップで選択・解除、番號タップで拡大</p>
     <label class="upload-btn" for="fileInput">＋ Add photos</label>
     <input id="fileInput" type="file" accept="image/*" multiple hidden>
   </div>
@@ -40,15 +40,25 @@
 
 <div id="pickbar" class="pickbar" hidden>
   <span id="pickCount" class="pick-count"></span>
-  <button id="deliverBtn" class="deliver-btn" type="button">Export selection list ↓</button>
+  <span class="pick-actions">
+    <button id="copyBtn" class="copy-btn" type="button">Copy list</button>
+    <button id="deliverBtn" class="deliver-btn" type="button">Export selection list ↓</button>
+  </span>
 </div>
 
 <footer class="site-foot">
   <p>Client Gallery · MVP 2026-12 · pure HTML/CSS/JS, no build · reference: Faint Film</p>
 </footer>
 
+<div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
+  <button id="lightboxClose" class="lightbox-close" type="button" aria-label="Close">×</button>
+  <img id="lightboxImg" alt="">
+  <p id="lightboxCaption" class="lightbox-caption"></p>
+</div>
+
 <script src="js/store.js"></script>
 <script src="js/gallery.js"></script>
+<script src="js/lightbox.js"></script>
 <script src="js/upload.js"></script>
 <script src="js/deliver.js"></script>
 <script src="js/main.js"></script>
