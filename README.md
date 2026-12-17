@@ -22,6 +22,7 @@
 
 - One-time **$19–$49**，或 **$3–$5/月** 入門價
 - Launch 帶人流：AppSumo lifetime **$59–$99**（實證 case：AI 產品做到 $12K/月、320+ 客戶）
+- **收口**：launch 價＝one-time **$29**（Gumroad 首場；建議價理由見 `..\gumroad-listing\listings\client-gallery.md`）
 
 ## MVP scope（純 HTML/CSS/JS，無 build、無 framework）
 
@@ -48,10 +49,6 @@ Live URL：https://hellmusic2021.github.io/client-gallery/
 2. 玩落去：tap 相 → heart 變實心＋ring；tap 編號 → lightbox 放大（Esc／×／click outside 關）；
    底部 bar 顯示計數＋「Copy list」複製清單＋「Export selection list ↓」落 .txt；
    「＋ Add photos」加本機圖（或拖入 gallery）——demo fallback
-
-![Demo gallery — mobile viewport，2 張 picked](docs/demo.png)
-![File:// fallback — 2 張 picked＋pick bar 雙途徑](docs/demo-file-fallback.png)
-![Lightbox — 編號放大檢視](docs/demo-lightbox.png)
 
 ## 放檔說明 — 換自己嘅相片
 
