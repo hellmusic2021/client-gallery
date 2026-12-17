@@ -57,10 +57,12 @@ Reference style：**Faint Film**（編號縮圖 grid＝index-as-gallery；揀選
 | `assets/demo/` | 12 張 placeholder SVG |
 | `docs/reference.md` | Reference 風格揀選＋理由 |
 | `docs/demo.png` | Embedded browser 實測截圖（mobile viewport、2 張 picked） |
+| `LICENSE.md` | 共用買家條款（one studio per purchase；原檔＝`..\gumroad-listing\LICENSE.md`） |
+| `log.md` | 結構化變更記錄（AGENTS.md §5） |
 
 ## 下一步
 
-1. **上架**：Gumroad／Payhip；AppSumo 另行評估——**owner 決定**，註明即可
+1. **上架**：~~Gumroad／Payhip；AppSumo 另行評估——owner 決定~~ → **Gumroad 首場已定**（owner 拍板）：listing copy 就緒＝`..\gumroad-listing\`（paste-ready，等 owner 開帳號上架）；AppSumo 保留做後話
 2. 交相升級：selected 圖批量下載（zip 或逐張）——MVP 先 export list
 3. Slider／drag 模式（Faint Film 借項）等 user feedback
 4. Picks 落 localStorage，跨 reload 持久
