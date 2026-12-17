@@ -1,0 +1,111 @@
+<!doctype html>
+<!-- Client Gallery — Gumroad cover card: 1280x720.
+     Reproducible source: re-render with docs\shot.js (CDP, deterministic
+     viewport), e.g.
+       node docs\shot.js docs\cover.html docs\cover-1280x720.png 1280 720
+     Layout standard = the sibling lanes (type column + visual stage).
+     Palette = this product's own tokens (styles.css :root: paper #f4f1ea,
+     ink #26231f, muted #7d7668, line #d9d2c4, accent #bf4b2f) so the hero
+     screenshot blends into the card. Hero = docs\demo.png, the real mobile
+     UI screenshot, framed as a phone; callouts echo the pick flow. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>client-gallery cover 1280x720</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 1280px; height: 720px; overflow: hidden; }
+  body {
+    background: #f4f1ea;
+    color: #26231f;
+    font-family: -apple-system, "SF Pro Text", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    display: grid;
+    grid-template-columns: 560px 1fr;
+  }
+  .cjk { font-family: "Microsoft JhengHei", "Noto Sans TC", sans-serif; }
+  .mono { font-family: "Cascadia Mono", Consolas, ui-monospace, monospace; }
+
+  /* left: type column */
+  .type { padding: 66px 44px 50px 64px; display: flex; flex-direction: column; }
+  .kicker {
+    font-size: 12px; letter-spacing: 0.14em;
+    color: #bf4b2f; margin: 0 0 26px;
+  }
+  h1 {
+    margin: 0 0 16px; font-size: 46px; line-height: 1.16; font-weight: 650;
+    letter-spacing: -0.015em;
+  }
+  .sub { font-size: 17px; font-weight: 550; color: #26231f; margin: 0 0 10px; line-height: 1.45; }
+  .tc { font-size: 14px; color: #7d7668; margin: 0 0 30px; line-height: 1.6; }
+  ul { margin: 0 0 auto; padding: 0; list-style: none; }
+  li {
+    font-size: 13.5px; line-height: 1.5; color: #26231f;
+    padding: 7px 0 7px 18px; position: relative;
+  }
+  li::before {
+    content: ""; position: absolute; left: 0; top: 15px;
+    width: 8px; height: 1px; background: #bf4b2f;
+  }
+  .foot {
+    margin-top: 32px; padding-top: 16px; border-top: 1px solid #d9d2c4;
+    font-size: 11px; letter-spacing: 0.08em; color: #7d7668;
+  }
+
+  /* right: phone-framed demo screenshot + pick-flow callouts */
+  .stage {
+    display: flex; align-items: center; justify-content: center;
+    gap: 34px; padding: 40px 52px 40px 8px; height: 720px;
+  }
+  .phone-wrap { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+  .phone {
+    margin: 0; width: 270px; height: 584px; overflow: hidden;
+    border-radius: 26px; border: 1px solid #d9d2c4; background: #fbfaf7;
+    box-shadow: 0 18px 44px rgba(38, 35, 31, 0.20);
+  }
+  .phone img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .phone-cap {
+    margin: 0; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: #7d7668;
+  }
+  .calls {
+    margin: 0; padding: 0; list-style: none;
+    display: flex; flex-direction: column; gap: 14px; width: 320px;
+  }
+  .calls li {
+    background: #fbfaf7; border: 1px solid #d9d2c4; border-radius: 10px;
+    padding: 12px 14px; font-size: 13px; line-height: 1.45; color: #26231f;
+    display: flex; gap: 10px; align-items: flex-start;
+  }
+  .badge {
+    flex: 0 0 auto; background: #26231f; color: #f4f1ea; border-radius: 6px;
+    font-size: 10px; line-height: 1; padding: 4px 6px; letter-spacing: 0.08em;
+  }
+</style>
+</head>
+<body>
+  <div class="type">
+    <p class="kicker mono">選相交相 micro-tool &middot; one-time buy &middot; 買い切り</p>
+    <h1>Clients pick.<br>You deliver.</h1>
+    <p class="sub">Clients pick their favorites, you deliver from a clean selection list.</p>
+    <p class="tc cjk" lang="zh-Hant">客戶選相，攝影師交相。／お客様が選び、あなたが届ける。</p>
+    <ul>
+      <li>photos.json driven &mdash; host your photos, send clients one link</li>
+      <li>Tap to pick &middot; tap the number badge for the lightbox</li>
+      <li>Deliver: copy the list or export a .txt, one click</li>
+      <li>Pure HTML/CSS/JS &mdash; no build, no server, opens from file://</li>
+    </ul>
+    <p class="foot">client-gallery &middot; one studio per purchase</p>
+  </div>
+  <div class="stage">
+    <div class="phone-wrap">
+      <figure class="phone"><img src="demo.png" alt="Client Gallery mobile UI: picked card with terracotta ring and heart, pick bar with export button"></figure>
+      <figcaption class="phone-cap">Live demo &middot; mobile viewport</figcaption>
+    </div>
+    <ul class="calls">
+      <li><span class="badge mono">01</span><span>Tap a photo = pick &mdash; terracotta ring + solid heart</span></li>
+      <li><span class="badge mono">02</span><span>Tap the number badge = lightbox zoom</span></li>
+      <li><span class="badge mono">03</span><span>Pick bar = copy list or export .txt</span></li>
+    </ul>
+  </div>
+</body>
+</html>

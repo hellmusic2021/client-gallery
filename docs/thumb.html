@@ -1,0 +1,52 @@
+<!doctype html>
+<!-- Client Gallery — Gumroad thumbnail card: 600x600.
+     Reproducible source, same pipeline as docs\cover.html:
+       node docs\shot.js docs\thumb.html docs\thumb-600x600.png 600 600
+     Top band = the top of the real mobile UI screenshot (brand header +
+     the picked card with terracotta ring and heart); bottom = product name
+     + the app's Upload / Pick / Deliver step chips. Palette = the product's
+     own tokens (styles.css :root), same as docs\cover.html. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>client-gallery thumb 600x600</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 600px; height: 600px; overflow: hidden; }
+  body {
+    background: #f4f1ea; color: #26231f;
+    font-family: -apple-system, "SF Pro Text", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    display: flex; flex-direction: column;
+  }
+  .shot { height: 336px; overflow: hidden; border-bottom: 1px solid #d9d2c4; }
+  .shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+  .type { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 0 40px; }
+  .kicker {
+    font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase;
+    color: #bf4b2f; margin: 0 0 10px;
+  }
+  .name {
+    font-size: 38px; line-height: 1.1; font-weight: 650;
+    letter-spacing: -0.015em; margin: 0 0 18px;
+  }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
+  .chip {
+    border: 1px solid #d9d2c4; border-radius: 999px; background: #fbfaf7;
+    padding: 6px 14px; font-size: 13px; color: #26231f; white-space: nowrap;
+  }
+  .chip b { color: #bf4b2f; font-weight: 700; margin-right: 5px; }
+</style>
+</head>
+<body>
+  <div class="shot"><img src="demo.png" alt="Client Gallery mobile UI header and picked photo card"></div>
+  <div class="type">
+    <p class="kicker">Photo selection &amp; delivery</p>
+    <p class="name">Client Gallery</p>
+    <p class="chips">
+      <span class="chip"><b>01</b>Upload</span>
+      <span class="chip"><b>02</b>Pick</span>
+      <span class="chip"><b>03</b>Deliver</span>
+    </p>
+  </div>
+</body>
+</html>
