@@ -25,11 +25,15 @@
 
 ## MVP scope（純 HTML/CSS/JS，無 build、無 framework）
 
-Scope＝upload → client 選相 → 交相下載；其他全部 cut（無帳號、無金流、無後台）。
+Scope＝photos.json 選相 → client 揀 → 交相下載（複製／.txt）；其他全部 cut（無帳號、無金流、無後台）。
 
-- **Upload**：File API 揀本機圖（或拖入 gallery）＋ 12 張 placeholder demo 圖（file:// 開到就即刻玩到）
+- **photos.json（主路徑）**：攝影師將相片＋`photos.json` 放靜態主機、發 link 俾客戶揀相；
+  fetch 失敗（file:// 雙擊）就跌 embedded demo 集（12 張 placeholder SVG），雙擊照樣玩到
+- **Upload（demo fallback）**：File API 揀本機圖（或拖入 gallery）——買家試自己相用，唔係主路徑
 - **選相**：tap card＝pick、再 tap＝取消；picked 狀態＝terracotta ring＋實心 heart＋底部 bar 計數
-- **交相**：「Export selection list ↓」download `selection-list.txt`（編號＋檔名清單）
+- **Lightbox**：tap 編號放大檢視；關＝click outside／×／Esc，無重型依賴
+- **交相雙途徑**：「Copy list」複製選相清單（clipboard，非 secure context 有 execCommand fallback）
+  ＋「Export selection list ↓」download `selection-list.txt`——兩個並存
 - **手機優先**：touch 操作、窄佈局兩欄、safe-area、reduced-motion
 
 Reference style：**Faint Film**（編號縮圖 grid＝index-as-gallery；揀選理由見 `docs/reference.md`）。
@@ -37,11 +41,17 @@ Reference style：**Faint Film**（編號縮圖 grid＝index-as-gallery；揀選
 
 ## Live demo
 
-1. 雙擊 `index.html`（`file://` 開到，唔使 server）
-2. 玩落去：tap 相 → heart 變實心＋ring；底部 bar 顯示計數同「Export selection list ↓」落 .txt；
-   「＋ Add photos」加本機圖（或拖入 gallery）
+Live URL：https://hellmusic2021.github.io/client-gallery/
+
+1. 雙擊 `index.html`（`file://` 開到，唔使 server）——Chrome file:// 擋 fetch，跌 built-in demo 集；
+   靜態主機（或任何 http server）先食 `photos.json`
+2. 玩落去：tap 相 → heart 變實心＋ring；tap 編號 → lightbox 放大（Esc／×／click outside 關）；
+   底部 bar 顯示計數＋「Copy list」複製清單＋「Export selection list ↓」落 .txt；
+   「＋ Add photos」加本機圖（或拖入 gallery）——demo fallback
 
 ![Demo gallery — mobile viewport，2 張 picked](docs/demo.png)
+![File:// fallback — 2 張 picked＋pick bar 雙途徑](docs/demo-file-fallback.png)
+![Lightbox — 編號放大檢視](docs/demo-lightbox.png)
 
 ## 放檔說明 — 換自己嘅相片
 
@@ -102,21 +112,26 @@ Get-ChildItem photos -File | Sort-Object Name | ForEach-Object {
 | 路徑 | 職責 |
 |---|---|
 | `index.html` | One-page landing＋demo gallery |
-| `styles.css` | 全部樣式（分段：tokens & reset／header & landing／gallery & grid／card & pick state／pick bar／footer & motion） |
+| `styles.css` | 全部樣式（分段：tokens & reset／header & landing／gallery & grid／card & pick state／pick bar／footer & motion／lightbox） |
+| `photos.json` | 相片清單（主數據源；sample＝demo 集；schema 見放檔說明） |
 | `js/store.js` | 狀態：photo list＋picks（no DOM） |
-| `js/gallery.js` | 編號 grid render＋tap pick |
-| `js/upload.js` | File API＋drag/drop |
-| `js/deliver.js` | Selection list export（.txt） |
-| `js/main.js` | Composition root＋pick bar |
+| `js/gallery.js` | 編號 grid render＋tap pick＋編號放大 trigger |
+| `js/lightbox.js` | Lightbox overlay（放大檢視；click outside／×／Esc 關） |
+| `js/upload.js` | File API＋drag/drop（demo fallback） |
+| `js/deliver.js` | Selection list：一鍵複製（clipboard）＋export（.txt） |
+| `js/main.js` | Composition root＋photos.json 載入（fetch→demo fallback）＋pick bar |
 | `assets/demo/` | 12 張 placeholder SVG |
 | `docs/reference.md` | Reference 風格揀選＋理由 |
 | `docs/demo.png` | Embedded browser 實測截圖（mobile viewport、2 張 picked） |
+| `docs/demo-file-fallback.png` | file:// fallback 實測截圖（2 張 picked＋pick bar 雙途徑） |
+| `docs/demo-lightbox.png` | Lightbox 實測截圖（編號放大檢視） |
 | `LICENSE.md` | 共用買家條款（one studio per purchase；原檔＝`..\gumroad-listing\LICENSE.md`） |
 | `log.md` | 結構化變更記錄（AGENTS.md §5） |
 
 ## 下一步
 
 1. **上架**：~~Gumroad／Payhip；AppSumo 另行評估——owner 決定~~ → **Gumroad 首場已定**（owner 拍板）：listing copy 就緒＝`..\gumroad-listing\`（paste-ready，等 owner 開帳號上架）；AppSumo 保留做後話
-2. 交相升級：selected 圖批量下載（zip 或逐張）——MVP 先 export list
+2. 交相升級：selected 圖批量下載（zip 或逐張）——MVP 先 copy／export list
 3. Slider／drag 模式（Faint Film 借項）等 user feedback
 4. Picks 落 localStorage，跨 reload 持久
+5. Lightbox prev／next 翻頁等 user feedback
