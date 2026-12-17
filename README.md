@@ -1,6 +1,6 @@
 # Client Gallery — 選相交相 micro-tool 產品線
 
-> 狀態：seed（2026-12-18）。產品線＝輕量 client gallery：選相、交相、下載。
+> 狀態：**MVP**（2026-12-18，seed→MVP）。產品線＝輕量 client gallery：選相、交相、下載。
 > 兄弟產品線：`..\portfolio-templates\`（模板）、`..\ai-workflow-packs\`（AI 內容包）。
 
 ## Positioning
@@ -23,14 +23,44 @@
 - One-time **$19–$49**，或 **$3–$5/月** 入門價
 - Launch 帶人流：AppSumo lifetime **$59–$99**（實證 case：AI 產品做到 $12K/月、320+ 客戶）
 
-## 技術底
+## MVP scope（純 HTML/CSS/JS，無 build、無 framework）
 
-- savebank 套路：手機優先、離線、React＋IndexedDB（`..\reference_app\apps\savebank\`）
-- Fee awareness：$19 起步避開 Gumroad 固定費嘅 effective ~20% 問題；
-  或掛 Payhip free（5%）／Pocketsflow（2%）做低成本場
+Scope＝upload → client 選相 → 交相下載；其他全部 cut（無帳號、無金流、無後台）。
+
+- **Upload**：File API 揀本機圖（或拖入 gallery）＋ 12 張 placeholder demo 圖（file:// 開到就即刻玩到）
+- **選相**：tap card＝pick、再 tap＝取消；picked 狀態＝terracotta ring＋實心 heart＋底部 bar 計數
+- **交相**：「Export selection list ↓」download `selection-list.txt`（編號＋檔名清單）
+- **手機優先**：touch 操作、窄佈局兩欄、safe-area、reduced-motion
+
+Reference style：**Faint Film**（編號縮圖 grid＝index-as-gallery；揀選理由見 `docs/reference.md`）。
+技術底參考 savebank 嘅手機優先／離線套路（`..\reference_app\apps\savebank\`），但本 MVP 用純 HTML/CSS/JS。
+
+## Live demo
+
+1. 雙擊 `index.html`（`file://` 開到，唔使 server）
+2. 玩落去：tap 相 → heart 變實心＋ring；底部 bar 顯示計數同「Export selection list ↓」落 .txt；
+   「＋ Add photos」加本機圖（或拖入 gallery）
+
+![Demo gallery — mobile viewport，2 張 picked](docs/demo.png)
+
+## 檔案清單
+
+| 路徑 | 職責 |
+|---|---|
+| `index.html` | One-page landing＋demo gallery |
+| `styles.css` | 全部樣式（分段：tokens & reset／header & landing／gallery & grid／card & pick state／pick bar／footer & motion） |
+| `js/store.js` | 狀態：photo list＋picks（no DOM） |
+| `js/gallery.js` | 編號 grid render＋tap pick |
+| `js/upload.js` | File API＋drag/drop |
+| `js/deliver.js` | Selection list export（.txt） |
+| `js/main.js` | Composition root＋pick bar |
+| `assets/demo/` | 12 張 placeholder SVG |
+| `docs/reference.md` | Reference 風格揀選＋理由 |
+| `docs/demo.png` | Embedded browser 實測截圖（mobile viewport、2 張 picked） |
 
 ## 下一步
 
-1. 定義 MVP scope：upload → client 選相 → 交相下載（其他全部 cut）
-2. One-page landing ＋ demo gallery
-3. 上架：Gumroad／Payhip；AppSumo 另行評估
+1. **上架**：Gumroad／Payhip；AppSumo 另行評估——**owner 決定**，註明即可
+2. 交相升級：selected 圖批量下載（zip 或逐張）——MVP 先 export list
+3. Slider／drag 模式（Faint Film 借項）等 user feedback
+4. Picks 落 localStorage，跨 reload 持久
