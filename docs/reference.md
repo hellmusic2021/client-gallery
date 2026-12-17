@@ -29,7 +29,7 @@ Grid Slider／ScrollDown 提示）；編號序列＋slider 為全站骨架（ind
 | 靜色 editorial 排版、細編號、留白 | microCMS 代管縮圖（純本地 SVG demo 圖） |
 | 編號＝selection 錨（contact sheet） | 黑白-only 調性（暖紙色、留 color） |
 
-## Runners-up（考虑過）
+## Runners-up（考慮過）
 
 - **Photoyoshi（#4）**：drag／inertia 最強（infinite-loop index gallery），
   但橫向帶喺手機做多選彆擰、互動重。
