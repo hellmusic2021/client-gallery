@@ -2,7 +2,7 @@
 'use strict';
 
 const Store = {
-  photos: [],   // { id, name, url, picked }
+  photos: [],   // { id, name, url, alt, picked }
   _seq: 0,
   _listeners: [],
 
@@ -13,8 +13,9 @@ const Store = {
     for (const fn of this._listeners) fn(this, kind);
   },
 
-  seed(demoPhotos) {
-    for (const d of demoPhotos) this._add(d.name, d.url);
+  /* entries: { name, url, alt? } — from photos.json or the demo set. */
+  seed(entries) {
+    for (const e of entries) this._add(e.name, e.url, e.alt);
     this._emit('add');
   },
 
@@ -29,8 +30,8 @@ const Store = {
     return added;
   },
 
-  _add(name, url) {
-    this.photos.push({ id: 'p' + (++this._seq), name, url, picked: false });
+  _add(name, url, alt) {
+    this.photos.push({ id: 'p' + (++this._seq), name, url, alt: alt || '', picked: false });
   },
 
   toggle(id) {

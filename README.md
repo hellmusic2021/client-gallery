@@ -43,6 +43,60 @@ Reference style：**Faint Film**（編號縮圖 grid＝index-as-gallery；揀選
 
 ![Demo gallery — mobile viewport，2 張 picked](docs/demo.png)
 
+## 放檔說明 — 換自己嘅相片
+
+主路徑＝**photos.json 驅動**：攝影師將相片＋`photos.json` 放喺靜態主機
+（GitHub Pages／Netlify／Cloudflare Pages 都得），條 link 發俾客戶，開嚟即揀。
+`photos.json` 係數據源；fetch 唔到（例如 file:// 雙擊時 Chrome 擋 fetch）
+或者檔案無效，就跌返 built-in demo 集（同一批 12 張 SVG）——所以 file:// 雙擊照樣玩到。
+本機 Upload（File API）係 demo fallback：買家試自己相先用，唔係主路徑。
+
+### 目錄結構
+
+```
+my-gallery/
+├── index.html
+├── styles.css
+├── js\            ← 原封不動
+├── photos.json    ← 相片清單（schema 見下）
+└── photos\        ← 自己嘅相片（資料夾名隨意）
+    ├── 001.jpg
+    └── 002.jpg
+```
+
+### photos.json schema
+
+頂層＝JSON array，每張相一個 object：
+
+| 欄位 | 必填 | 說明 |
+|---|---|---|
+| `src` | ✓ | 圖片路徑，相對 `photos.json` 所在目錄（例：`photos/001.jpg`） |
+| `alt` | — | 圖片 alt 文字（無障礙）；預設＝檔名 |
+| `caption` | — | 選相清單入面嘅顯示名；預設＝`alt`，再預設＝檔名 |
+
+Repo 內嘅 sample `photos.json` 指向 `assets\demo\demo-01..12.svg`（demo 集）。
+最低限度只需要 `src`：
+
+```json
+[
+  { "src": "assets/demo/demo-01.svg", "alt": "Demo photo 01", "caption": "demo-01.svg" },
+  { "src": "photos/002.jpg" }
+]
+```
+
+### 點生成
+
+手寫得嚟，都可以指令生成——執行呢段 PowerShell（喺 `photos.json` 所在目錄，
+假設相片喺 `photos\` 資料夾）：
+
+```powershell
+Get-ChildItem photos -File | Sort-Object Name | ForEach-Object {
+  [pscustomobject]@{ src = "photos/$($_.Name)"; alt = $_.BaseName; caption = $_.Name }
+} | ConvertTo-Json | Set-Content photos.json -Encoding UTF8
+```
+
+生成完開 `photos.json` 核對一次，再逐張補 `alt`／`caption` 都得。
+
 ## 檔案清單
 
 | 路徑 | 職責 |

@@ -23,7 +23,7 @@ const Gallery = {
       const heart = p.picked ? '♥' : '♡';
       return '<li class="cell"><button class="card' + cls + '" type="button" data-id="' + p.id +
         '" aria-pressed="' + p.picked + '">' +
-        '<img src="' + p.url + '" alt="' + esc(p.name) + '" loading="lazy">' +
+        '<img src="' + p.url + '" alt="' + esc(p.alt || p.name) + '" loading="lazy">' +
         '<span class="num">' + nn + '</span>' +
         '<span class="heart" aria-hidden="true">' + heart + '</span>' +
         '</button></li>';

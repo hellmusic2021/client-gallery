@@ -1,0 +1,14 @@
+[
+  { "src": "assets/demo/demo-01.svg", "alt": "Demo photo 01", "caption": "demo-01.svg" },
+  { "src": "assets/demo/demo-02.svg", "alt": "Demo photo 02", "caption": "demo-02.svg" },
+  { "src": "assets/demo/demo-03.svg", "alt": "Demo photo 03", "caption": "demo-03.svg" },
+  { "src": "assets/demo/demo-04.svg", "alt": "Demo photo 04", "caption": "demo-04.svg" },
+  { "src": "assets/demo/demo-05.svg", "alt": "Demo photo 05", "caption": "demo-05.svg" },
+  { "src": "assets/demo/demo-06.svg", "alt": "Demo photo 06", "caption": "demo-06.svg" },
+  { "src": "assets/demo/demo-07.svg", "alt": "Demo photo 07", "caption": "demo-07.svg" },
+  { "src": "assets/demo/demo-08.svg", "alt": "Demo photo 08", "caption": "demo-08.svg" },
+  { "src": "assets/demo/demo-09.svg", "alt": "Demo photo 09", "caption": "demo-09.svg" },
+  { "src": "assets/demo/demo-10.svg", "alt": "Demo photo 10", "caption": "demo-10.svg" },
+  { "src": "assets/demo/demo-11.svg", "alt": "Demo photo 11", "caption": "demo-11.svg" },
+  { "src": "assets/demo/demo-12.svg", "alt": "Demo photo 12", "caption": "demo-12.svg" }
+]
