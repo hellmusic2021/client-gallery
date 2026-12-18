@@ -15,7 +15,10 @@ const Deliver = {
 
   buildText() {
     const picked = Store.picked();
-    const date = new Date().toISOString().slice(0, 16).replace('T', ' ');
+    /* Local date — toISOString() is UTC and rolls over a day at HKT night. */
+    const d = new Date();
+    const pad = (n) => String(n).padStart(2, '0');
+    const date = d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
     const lines = [
       'Client Gallery — Selection List / 選相清單',
       'Date: ' + date,
